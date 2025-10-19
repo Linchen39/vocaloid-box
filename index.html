@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOCALOID BOX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+
+    <style>
+    .bungee-regular {
+    font-family: 'Bungee', sans-serif;
+    font-weight: 400;
+}
+</style>
+
+   
+
+    <style>
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #fffaf3;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            padding-bottom: 439px; 
+        }
+
+        h1 {
+            color: #ff9900;
+            margin-top: 10px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        .producers {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .producer {
+            text-align: center;
+            max-width: 160px;
+        }
+
+        .producer img {
+            width: 100px;
+            height: auto;
+            display: block;
+            margin: 0 auto 8px;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .producer img.round {
+            border-radius: 50%;
+        }
+
+        .producer img:hover {
+            transform: scale(1.1);
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <h1>Welcome to VOCALOID BOX</h1>
+    <p>Try clicking on anything🎶</p>
+    <p>本站承诺无广告，请输入文本。</p>
+
+    <div id="producers" class="producers"></div>
+
+    <script>
+    
+        const producers = [
+
+    {
+        name: "Neru",
+        color: "rgb(170,22,22)",
+        img: "image/neru.jpg",
+        link: "http://neruworks.blog.fc2.com/",
+        audio: ["audio/neru/How to Sekai Seifuku.mp3","audio/neru/Tokyo Teddy Bear.mp3","audio/neru/Lost One Gokoku.mp3","audio/neru/Byoumeiha Aidatta.mp3"],
+        song: ["How to Sekai Seifuku","Tokyo Teddy Bear","Lost One Gokoku","Byoumeiha Aidatta"]
+    },
+    {
+        name: "DECO*27",
+        color: "rgb(22,170,87)",
+        img: "image/deco27.webp",
+        link: "https://otoiro.co.jp/",
+        audio: ["audio/deco27/rabbit hole.mp3","audio/deco27/Mozaik Role.mp3","audio/deco27/Ni Soku Ho Kou.mp3","audio/deco27/Delusion.mp3"],
+        song: ["rabbit hole","Mozaik Role","Ni Soku Ho Kou","Delusion"]
+    },
+    {
+        name: "sasakure.UK",
+        color: "rgb(231,141,5)",
+        img: "image/sasakureuk.jpg",
+        link: "https://sasakuration.com",
+        audio:["audio/sasakureuk/39.mp3","audio/sasakureuk/Bokura no 16bit Warz.mp3","audio/sasakureuk/TONDEMO WONDERZ.mp3"],
+        song: ["39","Bokura no 16bit Warz","TONDEMO WONDERZ"]
+    },
+    {
+        name: "マサラダ",
+        color: "rgb(241,102,59)",
+        img: "image/masarada.jpg",
+        link: "https://soundcloud.com/g9wpffvvvi3h",
+        audio: ["audio/masarada/Liar Dancer.mp3"],
+        song: ["Liar Dancer"]
+    },
+    {
+        name: "wowaka",
+        color: "rgb(68,68,68)",
+        img: "image/wowaka.png",
+        link: "https://www.hitorie.jp/",
+        audio: ["audio/wowaka/Rolling Girl.mp3","audio/wowaka/Two Faced Lovers.mp3","audio/wowaka/Reversible Doll.mp3","audio/wowaka/Unknown Mother Goose.mp3","audio/wowaka/Nichijo To Chikyu No Gakubuchi.mp3"],
+        song: ["Rolling Girl","Two Faced Lovers","Reversible Doll","Unknown Mother Goose","Nichijo To Chikyu No Gakubuchi"]
+    },
+    {
+        name: "ピノキオピー",
+        color: "rgb(255,38,172)",
+        img: "image/pinocchiop.jpg",
+        link: "https://pinocchiop.com",
+        audio: ["audio/pinocchiop/The Planet Big Bang.mp3","audio/pinocchiop/reincarnation apple.mp3","audio/pinocchiop/Please Play Bite.mp3","audio/pinocchiop/What's Inside.mp3"],
+        song: ["The Planet Big Bang","reincarnation apple","Please Play Bite","What's Inside"]
+    },
+    {
+        name: "ラマーズＰ",
+        color: "rgb(102,199,170)",
+        img: "image/lamazep.webp",
+        link: "https://karent.jp/artist/pp000015",
+        audio: ["audio/lamazep/Love Song.mp3","audio/lamazep/popipo.mp3","audio/lamazep/WAVEFILE.mp3","audio/lamazep/Nanchoukei Danshi ga Taosenai.mp3"],
+        song: ["Love Song","popipo","WAVEFILE","Nanchoukei Danshi ga Taosenai"]
+    },
+    {
+        name: "Mitchie M",
+        color: "rgb(255,0,98)",
+        img: "image/mitchiem.jpg",
+        link: "https://mitchie-m.com/",
+        audio: ["audio/mitchiem/FREELY TOMORROW.mp3","audio/mitchiem/City Boy.mp3","audio/mitchiem/Age Age Again.mp3","audio/mitchiem/Viva Happy.mp3","audio/mitchiem/Idol wo Sakase.mp3"],
+        song: ["FREELY TOMORROW","City Boy","Age Age Again","Viva Happy","Idol wo Sakase"]
+    },
+    {
+        name: "KEMU VOXX",
+        color: "orange",
+        img: "image/kemu voxx.jpg",
+        link: "https://kemu-voxx.com/music/",
+        audio: ["audio/kemu voxx/Six Trillion Years and Overnight Story.mp3","audio/kemu voxx/Life Reset Button.mp3","audio/kemu voxx/Chikyuu Saigo no Kokuhaku o.mp3","audio/kemu voxx/Haikei Doppelganger.mp3","audio/kemu voxx/Invisible.mp3"],
+        song: ["Six Trillion Years and Overnight Story","Life Reset Button","Chikyuu Saigo no Kokuhaku o","Haikei Doppelganger","Invisible"]
+    },
+    {
+        name: "じん",
+        color:"#423da9",
+        img: "image/jin.jpg",
+        link: "https://jin-jin-suruyo.com/",
+        audio: ["audio/jin/Summertime Record.mp3","audio/jin/Ayano No Kouhuku Riron.mp3","audio/jin/Outer Science.mp3","audio/jin/Losstime Memory.mp3","audio/jin/Yuukei Yesterday.mp3"],
+        song: ["Summertime Record","Ayano No Kouhuku Riron","Outer Science","Losstime Memory","Yuukei Yesterday"],
+    }
+];
+
+        
+            
+
+        const container = document.getElementById('producers');
+        function getFlattenIndex(pi, ti) {
+            let idx = 0;
+            for (let j = 0; j < producers.length; j++) {
+                if (j < pi) {
+                    if (Array.isArray(producers[j].tracks) && producers[j].tracks.length) idx += producers[j].tracks.length;
+                    else if (producers[j].audio) idx += 1;
+                } else break;
+            }
+            return idx + ti;
+        }
+
+        producers.forEach((p, i) => {
+    const item = document.createElement('div');
+    item.className = 'producer';
+
+    const h = document.createElement('h2');
+    h.textContent = p.name;
+    h.style.color = p.color;
+
+    const a = document.createElement('a');
+    a.href = p.link;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+
+    const img = document.createElement('img');
+    img.src = p.img;
+    img.alt = p.name;
+    img.className = 'round';
+
+    a.appendChild(img);
+
+    const tracksWrap = document.createElement('div');
+    tracksWrap.className = 'tracks-wrap';
+
+    const tracksToggle = document.createElement('button');
+    tracksToggle.type = 'button';
+    tracksToggle.textContent = '▶';
+    tracksToggle.title = 'Show tracks';
+    tracksToggle.style.display = 'block';
+    tracksToggle.style.margin = '6px auto 4px';
+    tracksToggle.style.cursor = 'pointer';
+
+    const tracksList = document.createElement('div');
+    tracksList.className = 'tracks-list';
+    tracksList.style.display = 'none';
+    tracksList.style.textAlign = 'center';
+
+    if (Array.isArray(p.audio)) {
+        const songArr = Array.isArray(p.song) ? p.song : [];
+        p.audio.forEach((audioPath, ti) => {
+            const tb = document.createElement('button');
+            tb.type = 'button';
+            tb.className = 'track-btn';
+            tb.innerHTML = `<span class="track-play">▶</span>${songArr[ti] || p.name}`;
+            tb.style.display = 'block';
+            tb.style.margin = '4px auto';
+
+            tb.addEventListener('click', (ev) => {
+                ev.preventDefault();
+                current = playlist.findIndex(pl => pl.producerIndex === i && pl.trackIndex === ti);
+                loadTrack(current, true);
+            });
+
+            tracksList.appendChild(tb);
+        });
+    } 
+
+    else if (p.audio) {
+        const tb = document.createElement('button');
+        tb.type = 'button';
+        tb.className = 'track-btn';
+        tb.innerHTML = `<span class="track-play">▶</span>${p.song || p.name}`;
+        tb.style.display = 'block';
+        tb.style.margin = '4px auto';
+
+        tb.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            current = playlist.findIndex(pl => pl.producerIndex === i && pl.trackIndex === 0);
+            loadTrack(current, true);
+        });
+
+        tracksList.appendChild(tb);
+    }
+
+    tracksToggle.addEventListener('click', () => {
+        tracksList.style.display = tracksList.style.display === 'none' ? 'block' : 'none';
+    });
+
+    tracksWrap.appendChild(tracksToggle);
+    tracksWrap.appendChild(tracksList);
+
+    item.appendChild(h);
+    item.appendChild(a);
+    item.appendChild(tracksWrap);
+    container.appendChild(item);
+});
+
+    </script>
+
+    <div id="player" aria-label="player">
+        <div class="player-inner">
+            <div class="controls">
+                <button id="prevBtn" title="Previous">⏮</button>
+                <button id="playBtn" class="play-pause-btn" title="Play/Pause">
+                    <svg viewBox="0 0 100 100" class="play-pause-icon">
+                        <g class="play-icon">
+                            <path d="M30,20 L30,80 L75,50 Z"/>
+                        </g>
+                        <g class="pause-icon" style="opacity: 0;">
+                            <rect x="30" y="20" width="15" height="60" rx="3"/>
+                            <rect x="55" y="20" width="15" height="60" rx="3"/>
+                        </g>
+                    </svg>
+                </button>
+                <button id="nextBtn" title="Next">⏭</button>
+            </div>
+            <div class="track-info">
+                <div id="trackTitle">No songs</div>
+                <div id="progressWrap">
+                    <input id="progress" type="range" min="0" max="100" value="0">
+                </div>
+            </div>
+            <div class="lyrics-wrap">
+                <div id="lyricViewport"><div id="lyricText"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="comboCounter" style="
+    position: fixed;
+    bottom: 339px;
+    right: 20px;
+    font-size: 29px;
+    font-weight: bold;
+    color: rgb(52, 172, 180);
+    transform-origin: center bottom;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    .bungee-regular {
+    font-family: 'Bungee', sans-serif;
+    @keyframes comboJump {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.5); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+}
+
+"></div>
+
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <style>
+        #player {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #fff3d6;
+            border-top: 2px solid #f0c040;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+            font-family: 'Poppins', sans-serif;
+            z-index: 1000;
+        }
+        .player-inner {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 6px auto;
+            padding: 8px 16px;
+        }
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .controls button {
+            font-size: 20px;
+            padding: 6px 10px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        
+        /* 播放/暂停按钮动画样式 */
+        .play-pause-btn {
+            position: relative;
+            width: 44px !important;
+            height: 44px !important;
+            padding: 8px !important;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9900, #ffb347) !important;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 2px 8px rgba(255, 153, 0, 0.3);
+        }
+        
+        .play-pause-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(255, 153, 0, 0.5);
+        }
+        
+        .play-pause-btn:active {
+            transform: scale(0.95);
+            animation: pulse 0.4s ease;
+        }
+        
+        .play-pause-icon {
+            width: 100%;
+            height: 100%;
+            fill: white;
+        }
+        
+        .play-icon,
+        .pause-icon {
+            transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center;
+        }
+        
+        .play-pause-btn.playing .play-icon {
+            opacity: 0;
+            transform: scale(0.5) rotate(-90deg);
+        }
+        
+        .play-pause-btn.playing .pause-icon {
+            opacity: 1 !important;
+            transform: scale(1) rotate(0deg);
+        }
+        
+        .play-pause-btn:not(.playing) .pause-icon {
+            transform: scale(0.5) rotate(90deg);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                box-shadow: 0 2px 8px rgba(255, 153, 0, 0.3);
+            }
+            50% { 
+                box-shadow: 0 0 20px rgba(255, 153, 0, 0.8), 0 0 40px rgba(255, 153, 0, 0.4);
+            }
+        }
+        /* 播放/暂停按钮动画样式结束 */
+        
+        .track-info { flex: 1; min-width: 180px; }
+        #trackTitle { font-weight: 600; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #progressWrap { margin-top: 6px; }
+        #progress { width: 100%; }
+
+        .lyrics-wrap { width: 420px; max-width: 45%; }
+        #lyricViewport {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        #lyricText {
+            display: inline-block;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+        .tracks-wrap button {
+            background: transparent;
+            border: 1px solid rgba(0,0,0,0.06);
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .track-btn { display: inline-flex; align-items: center; gap: 8px; }
+        .track-play { font-weight: 700; color: #f06; }
+    </style>
+
+    <script>
+       const rawProducers = producers;
+const playlist = []; 
+rawProducers.forEach((p, pi) => {
+  if (Array.isArray(p.audio)) {
+    const songArr = Array.isArray(p.song) ? p.song : [];
+    p.audio.forEach((audioPath, ti) => {
+      playlist.push({
+        title: p.name,
+        song: songArr[ti] || p.name,
+        audio: audioPath,
+        lyrics: (Array.isArray(p.lyrics) ? p.lyrics[ti] : p.lyrics) || '',
+        producerIndex: pi,
+        trackIndex: ti
+      });
+    });
+  } else if (p.audio) {
+    playlist.push({
+      title: p.name,
+      song: p.song || p.name,
+      audio: p.audio,
+      lyrics: p.lyrics || '',
+      producerIndex: pi,
+      trackIndex: 0
+    });
+  }
+});
+
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('playBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const trackTitle = document.getElementById('trackTitle');
+        const lyricText = document.getElementById('lyricText');
+        const lyricViewport = document.getElementById('lyricViewport');
+        const progress = document.getElementById('progress');
+
+        let current = 0;
+        let isPlaying = false;
+        const fadeTime = 500; 
+
+        function loadTrack(i, autoplay = true) {
+    const item = playlist[i];
+    if (!item || !item.audio) {
+        trackTitle.textContent = item ? ((item.song || item.title) + ' (No audio)') : 'No songs';
+        audio.pause();
+        isPlaying = false;
+        updatePlayBtn();
+        return;
+    }
+
+    
+    trackTitle.textContent = item.song && item.song.length ? item.song : item.title;
+    console.log("Now playing:", item.song);
+
+    audio.pause();       
+    audio.src = encodeURI(item.audio); 
+    audio.currentTime = 0;
+    audio.load();        
+
+    if (autoplay) {
+        audio.play().catch((err) => {
+            console.warn("Unable to playXD:", err);
+        });
+        isPlaying = true;
+        updatePlayBtn();
+    }
+
+    setLyricText(item.lyrics || '');
+}
+
+        
+
+        function playPause() {
+            if (audio.src && !audio.paused) {
+                audio.pause(); isPlaying = false;
+            } else if (audio.src) {
+                audio.play(); isPlaying = true;
+            } else {
+                loadTrack(current, true);
+            }
+            updatePlayBtn();
+        }
+
+        playBtn.addEventListener('click', playPause);
+        prevBtn.addEventListener('click', () => { playPrev(); });
+        nextBtn.addEventListener('click', () => { playNext(); });
+
+        function updatePlayBtn() {
+            const isCurrentlyPlaying = audio.src && !audio.paused;
+            if (isCurrentlyPlaying) {
+                playBtn.classList.add('playing');
+            } else {
+                playBtn.classList.remove('playing');
+            }
+        }
+
+        audio.addEventListener('play', () => { isPlaying = true; updatePlayBtn(); });
+        audio.addEventListener('pause', () => { isPlaying = false; updatePlayBtn(); });
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration && !isNaN(audio.duration)) {
+                const pct = (audio.currentTime / audio.duration) * 100;
+                progress.value = pct;
+            }
+        });
+
+        progress.addEventListener('input', (e) => {
+            if (audio.duration) {
+                audio.currentTime = (e.target.value / 100) * audio.duration;
+            }
+        });
+
+        audio.addEventListener('ended', () => { playNext(); });
+
+        function playNext() {
+            current = (current + 1) % playlist.length;
+            loadTrack(current, true);
+        }
+
+        function playPrev() {
+            current = (current - 1 + playlist.length) % playlist.length;
+            loadTrack(current, true);
+        }
+
+        function fadeOut(el, ms, cb) {
+            const start = performance.now();
+            const from = el.volume || 1;
+            function step(now) {
+                const t = Math.min(1, (now - start) / ms);
+                el.volume = Math.max(0, from * (1 - t));
+                if (t < 1) requestAnimationFrame(step);
+                else { el.volume = 0; if (cb) cb(); }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function fadeIn(el, ms) {
+            const start = performance.now();
+            const to = 1;
+            el.volume = 0;
+            function step(now) {
+                const t = Math.min(1, (now - start) / ms);
+                el.volume = to * t;
+                if (t < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        function setLyricText(text) {
+            lyricText.style.animation = ''; 
+            lyricText.textContent = text || '';
+           
+            requestAnimationFrame(() => {
+                const viewportW = lyricViewport.clientWidth;
+                const textW = lyricText.scrollWidth;
+                lyricText.style.paddingLeft = '12px';
+                lyricText.style.paddingRight = '12px';
+                if (textW > viewportW) {
+                    const distance = textW + 24;
+                    const pxPerSec = 60; 
+                    const duration = distance / pxPerSec;
+                    
+                    const name = 'marquee' + Date.now();
+                    const keyframes = `@keyframes ${name} { from { transform: translateX(0); } to { transform: translateX(-${distance}px); } }`;
+                    const style = document.createElement('style');
+                    style.className = 'dynamic-marquee';
+                    style.textContent = keyframes;
+                    document.head.appendChild(style);
+                    lyricText.style.animation = `${name} ${duration}s linear infinite`;
+                } else {
+                    lyricText.style.animation = '';
+                }
+            });
+        }
+
+        
+        (function initPlayer() {
+          
+            const firstWithAudio = playlist.findIndex(p => p.audio);
+            if (firstWithAudio >= 0) current = firstWithAudio;
+            loadTrack(current, false);
+        })();
+    </script>
+     <img id="mascot" src="chibi/IMG_1379.PNG" alt="miku" style="width:150px; position:fixed; bottom: 140px; right:-10px; cursor:pointer; transition: transform 0.3s;">
+    <script>
+
+document.addEventListener('DOMContentLoaded', () => {
+    let comboCount = 0;
+    let comboTimer = null;
+    const mascot = document.getElementById('mascot');
+    const comboCounter = document.getElementById('comboCounter');
+
+mascot.addEventListener('click', () => {
+    mascot.style.transition = 'transform 0.15s ease';
+    mascot.style.transform = 'scale(1.3)'; 
+    setTimeout(() => { mascot.style.transform = 'scale(1)'; }, 300);
+
+    comboCount++;
+    if (comboTimer) clearTimeout(comboTimer);
+    comboTimer = setTimeout(() => { comboCount = 0; comboCounter.textContent = ''; }, 800);
+
+    comboCounter.textContent = comboCount > 1 ? `Combo ×${comboCount}` : '+1';
+    comboCounter.classList.add('bungee-regular');
+    comboCounter.style.animation = 'comboJump 0.4s ease';
+
+    const popup = document.createElement('div');
+    popup.textContent = '+1';
+    popup.classList.add('bungee-regular');
+    const rect = mascot.getBoundingClientRect();
+    popup.style.position = 'fixed';
+    popup.style.left = `${rect.left + rect.width / 2}px`;
+    popup.style.top = `${rect.top - 20}px`;
+    popup.style.transform = 'translate(-50%, 0)';
+    popup.style.color = 'orange';
+    popup.style.fontWeight = 'bold';
+    popup.style.fontSize = '18px';
+    popup.style.opacity = '1';
+    popup.style.pointerEvents = 'none';
+    popup.style.transition = 'all 1s ease-out';
+    document.body.appendChild(popup);
+
+
+    const xOffset = Math.floor(Math.random() * 40 - 20); 
+    const yOffset = 50 + Math.random() * 20; 
+
+    setTimeout(() => {
+        popup.style.top = `${rect.top - 20 - yOffset}px`;
+        popup.style.left = `${rect.left + rect.width / 2 + xOffset}px`;
+        popup.style.opacity = '0';
+    }, 50);
+
+    setTimeout(() => { popup.remove(); }, 1050);
+});
+
+});
+
+// Special thanks to @the-lettercode for making the play/pause button animation for me and correcting my typos!
+
+    </script>
+
+</body>
+</html>
